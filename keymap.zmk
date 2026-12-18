@@ -4061,22 +4061,6 @@ macros {
     bindings = <&macro_press &kp CAPS &kp LSHIFT>, <&macro_tap &kp RIGHT>, <&macro_release &kp CAPS &kp LSHIFT>;
   )
 
-  // Cmd + F12
-  //
-  ZMK_MACRO(cmd_f12,
-    wait-ms = <0>;
-    tap-ms = <0>;
-    bindings = <&macro_press &kp LCMD>, <&macro_tap &kp F12>, <&macro_release &kp LCMD>;
-  )
-
-  // Cmd + F3
-  //
-  ZMK_MACRO(cmd_f3,
-    wait-ms = <0>;
-    tap-ms = <0>;
-    bindings = <&macro_press &kp LCMD>, <&macro_tap &kp F3>, <&macro_release &kp LCMD>;
-  )
-
   // MY CUSTOM MACROS END
 
   ZMK_MACRO(dot_dot,
