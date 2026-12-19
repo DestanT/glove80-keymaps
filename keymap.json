@@ -34,6 +34,10 @@
     {
       "paramName": "HID_POINTING",
       "value": "y"
+    },
+    {
+      "paramName": "HID_FULL_CONSUMER_REPORT",
+      "value": "y"
     }
   ],
   "layout_parameters": {},
@@ -77,7 +81,7 @@
         "value": "&kp",
         "params": [
           {
-            "value": "F13"
+            "value": "GLOBE"
           }
         ]
       },
