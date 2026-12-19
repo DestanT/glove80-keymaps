@@ -1,2 +1,25 @@
 *.tmp
 *.min
+
+# Local firmware and build output
+/dist/
+*.[uU][fF]2
+*.hex
+*.bin
+*.elf
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+.netrc
+.ssh/
+.aws/
+credentials.json
+secrets.*
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa
+id_ed25519

@@ -1,5 +1,8 @@
 # "Glorious Engrammer" keymap for MoErgo Glove80
 
+**Local build for this fork** — Run `./build --check` to compare the exports or
+`./build` to create a combined UF2 in `dist/`. See the [Docker build guide](firmware/README.md).
+
 This is [my Glove80] keymap featuring the [Enthium] layout with [Miryoku]-style
 layers and [home row mods].  Other layouts (**QWERTY**, Dvorak, and Colemak)
 as well as traditional pinky shifts are also provided to ease your transition.

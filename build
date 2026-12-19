@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Build a combined Glove80 UF2 locally. No device access is needed."""
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+
+
+ROOT = Path(__file__).resolve().parent
+ZMK_VERSION = "v26.09"
+ZMK_REVISION = "ce69e85f585c724142aae37ddf8a7e019ff19e93"
+SETTINGS = {
+    "HID_POINTING": "CONFIG_ZMK_POINTING",
+    "HID_FULL_CONSUMER_REPORT": "CONFIG_ZMK_HID_CONSUMER_REPORT_USAGES_FULL",
+}
+
+
+def parameter(node):
+    value = str(node["value"])
+    args = node.get("params", [])
+    return value + "(" + ",".join(map(parameter, args)) + ")" if args else value
+
+
+def binding(key, names):
+    """Normalise the Layout Editor shortcuts used by these exports."""
+    action = key["value"]
+    args = list(map(parameter, key.get("params", [])))
+    if action == "Custom":
+        return args[0]
+    if action == "&tog":
+        return "&tog LAYER_" + names[int(args[0])]
+    if action == "&magic":
+        return "&magic LAYER_Magic 0"
+    if action == "&reset":
+        return "&sys_reset"
+    return " ".join([action] + args)
+
+
+def check_layout(layout, source):
+    if layout["keyboard"] != "glove80":
+        raise ValueError("Expected a Glove80 layout")
+    for field in ("custom_devicetree", "custom_defined_behaviors"):
+        if not layout[field] or layout[field] not in source:
+            raise ValueError(f"Exports disagree on {field}")
+    names = layout["layer_names"]
+    layers = re.findall(r"^\s*layer_(\w+)\s*\{\s*bindings\s*=\s*<(.*?)>;", source, re.M | re.S)
+    if not names or [name for name, _ in layers] != names or len(layout["layers"]) != len(names):
+        raise ValueError("Layer names or order differ between exports")
+    for (name, body), keys in zip(layers, layout["layers"]):
+        actual = re.findall(r"&[^&]+", body)
+        if len(actual) != 80 or len(keys) != 80:
+            raise ValueError(f"{name} must have 80 keys in each export")
+        for position, (key, zmk) in enumerate(zip(keys, actual)):
+            expected = binding(key, names)
+            if expected.split() != zmk.split():
+                raise ValueError(f"{name} position {position}: JSON {expected!r}, ZMK {zmk.strip()!r}")
+
+
+def kconfig(layout):
+    options = {}
+    for item in layout["config_parameters"]:
+        name = item["paramName"]
+        if name not in SETTINGS:
+            raise ValueError(f"Add a Kconfig mapping for {name} before building")
+        if name in options or item["value"] != "y":
+            raise ValueError(f"Expected a single enabled {name} override")
+        options[name] = item["value"]
+    for name in SETTINGS:
+        if name not in options:
+            raise ValueError(f"Missing {name} override in keymap.json")
+    return "".join(f"{key}=y\n" for key in SETTINGS.values())
+
+
+def verify_uf2(data):
+    """MoErgo concatenates two independent, numbered streams of 512-byte blocks."""
+    if not data or len(data) % 512:
+        raise ValueError("Empty or truncated UF2")
+    offset = 0
+    for side, family in (("left", 0x9807B007), ("right", 0x9808B007)):
+        if offset >= len(data):
+            raise ValueError(f"Missing {side} half")
+        count = struct.unpack_from("<I", data, offset + 24)[0]
+        if not 0 < count <= (len(data) - offset) // 512:
+            raise ValueError(f"Invalid {side} block count")
+        for i in range(count):
+            magic, magic2, flags, _, size, index, total, board = struct.unpack_from("<8I", data, offset)
+            end = struct.unpack_from("<I", data, offset + 508)[0]
+            if (magic, magic2, end) != (0x0A324655, 0x9E5D5157, 0x0AB16F30):
+                raise ValueError(f"Invalid UF2 signature at {side} block {i}")
+            if not flags & 0x2000 or board != family or not 0 < size <= 476:
+                raise ValueError(f"Invalid Glove80 {side} block {i}")
+            if index != i or total != count:
+                raise ValueError(f"Invalid {side} block sequence at {i}")
+            offset += 512
+        print(f"Verified {side} half ({count} blocks, family {family:#x})")
+    if offset != len(data):
+        raise ValueError("Unexpected data after the right half")
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--check", action="store_true", help="validate both exports without Docker")
+    args = cli.parse_args()
+    layout = json.loads((ROOT / "keymap.json").read_bytes())
+    source = (ROOT / "keymap.zmk").read_bytes()
+    check_layout(layout, source.decode("utf-8"))
+    config = kconfig(layout)
+    print(f"Validated {len(layout['layers']) * 80} bindings and both custom sections")
+    print(config, end="", flush=True)
+    if args.check:
+        return
+
+    # Send only the two build files and the validated inputs to Docker.
+    with tempfile.TemporaryDirectory(prefix="glove80-") as work:
+        context = Path(work) / "context"
+        context.mkdir()
+        for name in ("Dockerfile", "default.nix"):
+            shutil.copyfile(ROOT / "firmware" / name, context / name)
+        (context / "glove80.keymap").write_bytes(source)
+        (context / "glove80.conf").write_text(config)
+        subprocess.run([
+            "docker", "buildx", "build",
+            "--build-arg", f"ZMK_VERSION={ZMK_VERSION}",
+            "--build-arg", f"ZMK_REVISION={ZMK_REVISION}",
+            "--output", "type=local,dest=out", "context",
+        ], cwd=work, check=True)
+        data = (Path(work) / "out/glove80.uf2").read_bytes()
+        verify_uf2(data)
+
+    digest = hashlib.sha256(data).hexdigest()
+    dest = ROOT / "dist" / f"glove80-{ZMK_VERSION}-{digest[:8]}.uf2"
+    dest.parent.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=dest.parent) as staging:
+        temp = Path(staging) / "glove80.uf2"
+        temp.write_bytes(data)
+        os.replace(temp, dest)
+    print(f"SHA-256 {digest}\n{dest}")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except subprocess.CalledProcessError as exc:
+        sys.exit(exc.returncode)
+    except (OSError, KeyError, IndexError, TypeError, ValueError) as exc:
+        sys.exit(f"Glove80 build failed: {exc}")
