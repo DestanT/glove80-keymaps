@@ -607,7 +607,7 @@
         "value": "Custom",
         "params": [
           {
-            "value": "&thumb LAYER_Lower RGUI"
+            "value": "&mt GLOBE RGUI"
           }
         ]
       },
