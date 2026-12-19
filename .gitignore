@@ -1,5 +1,10 @@
 *.tmp
 *.min
+.DS_Store
+
+# Local keymap diagrams and the guide that embeds them
+/reference/layers/
+/reference/README.md
 
 # Local firmware and build output
 /dist/

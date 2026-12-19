@@ -1,0 +1,214 @@
+# Glove80 Keymap
+
+**QWERTY · macOS · v42-rc9** &nbsp; / &nbsp; [Keymap source](../keymap.zmk)
+
+**Everyday** &nbsp; [QWERTY](#qwerty) · [Typing](#typing) · [Cursor](#cursor) · [Function](#function) · [Number](#number) · [Symbol](#symbol)
+
+**Tools** &nbsp; [Mouse](#mouse) · [Emoji](#emoji) · [World](#world) · [Lower](#lower) · [System](#system)
+
+**Modes** &nbsp; [Magic](#magic) · [Gaming](#gaming) · [Factory](#factory) · [macOS](#macos) · [Helpers](#helpers)
+
+## QWERTY
+
+![QWERTY base layer](layers/QWERTY.svg)
+
+**Globe** is at the top left. On the right thumb cluster, tap **R Cmd** for Command or hold it for Globe.
+
+Read light teal keys from top to bottom for **tap** and **hold**. The small purple symbols above the parentheses are their shifted characters. A grey dash means the key is inactive. A dotted outline passes the press through to the layer below. Tap an amber modifier to apply it to the next key.
+
+| Left thumb | Hold for | Right thumb | Hold for |
+| --- | --- | --- | --- |
+| Esc | [Function](#function) | Enter | [System](#system) |
+| Backspace | [Cursor](#cursor) | Space | [Symbol](#symbol) |
+| Delete | [Number](#number) | Tab | [Mouse](#mouse) |
+| Lower | [Lower](#lower) | Right Command | Globe |
+
+**Back to QWERTY** — Press all three upper thumb keys together on either hand. This resets the active layers from the regular modes, including Gaming and Factory.
+
+<details>
+<summary>Thumb combinations · Globe, Shift, Caps and app switching</summary>
+
+Press the keys together within 50 ms. Count from the outside of each thumb cluster towards the centre. T1–T3 form the upper row and T4–T6 the lower row.
+
+| Action | Left hand | Right hand |
+| --- | --- | --- |
+| Sticky Globe | ( and ) | ⌘→ and ⌘← |
+| Sticky right Option | Esc and ( | Enter and ⌘→ |
+| Sticky Shift | Esc and Backspace | Enter and Space |
+| Caps Word | Backspace and Delete | Space and Tab |
+| Caps Lock | Esc and Delete | Enter and Tab |
+| Momentary Typing | Delete and Lower | Tab and R Cmd |
+
+For **Command + Tab**, press the left opening parenthesis and Delete together. Keep holding to leave the switcher open.
+
+</details>
+
+## Typing
+
+Toggle with **N + scroll down** on QWERTY. Press the same two physical keys to return. For a temporary switch, hold **Delete + Lower** on the left or **Tab + R Cmd** on the right.
+
+![Typing overrides](layers/Typing.svg)
+
+The home row types plain letters. The thumb keys lose their layer holds, the right Command position becomes Insert and the left Lower position is inactive. The dedicated Globe key still works.
+
+## Cursor
+
+Hold **Backspace**. The arrows run left, down, up, right across **H J K L**. Use Shift to reverse the direction of word or line selection.
+
+![Cursor and selection](layers/Cursor.svg)
+
+## Function
+
+Hold **Esc**. The left half carries app shortcuts and Caps Lock chords. The right half has F1–F15, media, volume and brightness.
+
+![Function keys and Mac shortcuts](layers/Function.svg)
+
+**⌘** Command &nbsp; **⌥** Option &nbsp; **⌃** Control &nbsp; **⇧** Shift. Stacked shortcut symbols belong to one chord. The top-left key sends Caps + Shift + →.
+
+## Number
+
+Hold **Delete**. The right hand has the number pad with **0** on the Space thumb. The left hand carries editing shortcuts and modifiers.
+
+![Numbers and operators](layers/Number.svg)
+
+## Symbol
+
+Hold **Space**. Brackets and braces sit together on the left. The top-left key of the second row types three backticks.
+
+![Symbols and punctuation](layers/Symbol.svg)
+
+## Mouse
+
+Hold **Tab**. Move with **E S D F** or **M , . /**. The right **U I O** keys click left, middle and right.
+
+![Mouse movement and buttons](layers/Mouse.svg)
+
+Hold **J** for fast movement (4×), **K** for slow (1/16×) or **L** for warp (12×). The same factors apply to scrolling. See [Helpers](#helpers) for the matching left-hand controls.
+
+## Emoji
+
+Hold **backslash**. On paired keys, the lower emoji is the default and **left Shift** selects the upper one. The five hands represent skin tone modifiers. ZWJ inserts a zero-width joiner.
+
+![Emoji and shifted variants](layers/Emoji.svg)
+
+Emoji and World use **Unicode Hex Input** on macOS. Select that input source when using these character macros.
+
+## World
+
+Hold **Page Up** on QWERTY. With Lower held, the World toggle is two positions closer to the thumb, on the **scroll down** key.
+
+![Accents and international characters](layers/World.svg)
+
+**Left Shift** selects the upper character. Use the right hand for the other modifiers. For example, hold right Option with the **á** key to type **å**.
+
+| Key | Left Ctrl | Right Ctrl | Right Shift | Left Opt | Right Opt |
+| --- | --- | --- | --- | --- | --- |
+| á | ä | â | à | ã | å |
+| é | ë | ê | è | œ | æ |
+| í | ï | î | ì | | |
+| ó | ö | ô | ò | õ | ø |
+| ú | ü | û | ù | | |
+| ç | ß | ñ | µ | | |
+| $ | € | £ | ¤ | ¥ | ₩ |
+
+## Lower
+
+Hold **left T6**, the innermost key on the lower thumb row. Tap a purple key to toggle its layer. To turn it off, tap the purple toggle shown on that layer, or use the three-thumb reset.
+
+![Lower keypad and layer toggles](layers/Lower.svg)
+
+## System
+
+Hold **Enter** for keyboard lighting and system controls. RGB Light changes keyboard brightness. Screen brightness is on [Function](#function).
+
+![System and RGB controls](layers/System.svg)
+
+## Magic
+
+Hold either **Status** key at the bottom outside corners. A tap shows keyboard status. Purple keys change modes. The three alternate alphabet selectors are shown here because the physical keys remain bound.
+
+![Magic profile and mode switches](layers/Magic.svg)
+
+**Take care with the coral keys.** The top corners clear the current Bluetooth slot or all slots. On both halves, the outside key on the home row enters the bootloader. The one directly below it resets the keyboard.
+
+## Gaming
+
+Press **B + backslash** together to toggle Gaming. To leave, press the same physical positions, labelled **F + C** here.
+
+![Gaming controls](layers/Gaming.svg)
+
+## Factory
+
+Hold **Magic** and tap the left upper thumb key closest to the centre, labelled **)** on QWERTY. This switches to the factory-style layout. Use the three upper thumb keys together to return.
+
+![Factory mode](layers/Factory.svg)
+
+## macOS
+
+Hold **Magic** and tap **4** to toggle the alternate modifier order. The base already uses Mac shortcuts. This overlay swaps Command and Control on the home row.
+
+![Optional macOS home row](layers/macOS.svg)
+
+## Helpers
+
+These activate while another layer or home-row key is held. Dotted keys inherit the binding underneath.
+
+<details>
+<summary>Mouse speed · Slow, Fast and Warp</summary>
+
+Each map shows Mouse underneath the speed layer. Hold either highlighted key to change speed.
+
+![Mouse Slow](layers/MouseSlow.svg)
+
+![Mouse Fast](layers/MouseFast.svg)
+
+![Mouse Warp](layers/MouseWarp.svg)
+
+</details>
+
+<details>
+<summary>macOS modifiers · left, right and Lower</summary>
+
+With the macOS overlay on, **Cursor, Number and Function** share the left overrides. On Function this replaces four shortcuts with modifiers.
+
+![macOS left modifiers](layers/macOS_left.svg)
+
+**Symbol, Mouse and System** share the right overrides along the bottom row.
+
+![macOS right modifiers](layers/macOS_right.svg)
+
+**Lower** changes both sides of the home row.
+
+![macOS Lower modifiers](layers/macOS_lower.svg)
+
+</details>
+
+<details>
+<summary>Left home row · A S D F</summary>
+
+The four maps follow the normal QWERTY holds. A blue roll key releases the modifier and types the held letter followed by the second key. A dash above “roll” means no second character.
+
+![Left pinky](layers/LeftPinky.svg)
+
+![Left ring finger](layers/LeftRingy.svg)
+
+![Left middle finger](layers/LeftMiddy.svg)
+
+![Left index finger](layers/LeftIndex.svg)
+
+</details>
+
+<details>
+<summary>Right home row · J K L and semicolon</summary>
+
+These are the corresponding right-hand holds. The same roll rule applies when two keys on this hand overlap.
+
+![Right index finger](layers/RightIndex.svg)
+
+![Right middle finger](layers/RightMiddy.svg)
+
+![Right ring finger](layers/RightRingy.svg)
+
+![Right pinky](layers/RightPinky.svg)
+
+</details>

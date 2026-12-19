@@ -1,5 +1,8 @@
 # "Glorious Engrammer" keymap for MoErgo Glove80
 
+**[Generate QWERTY layer maps locally](#refreshing-the-maps)** from this fork's
+bindings. The screenshots and PDF below describe the upstream layout.
+
 **Local build for this fork** — Run `./build --check` to compare the exports or
 `./build` to create a combined UF2 in `dist/`. See the [Docker build guide](firmware/README.md).
 
@@ -889,6 +892,34 @@ emoji_face_unamused: emoji_face_unamused {
 ```
 
 Finally, assign `&emoji_face_unamused` to a "Custom" key in the Glove80 Layout Editor.
+
+#### Refreshing the maps
+
+With Python 3.9+ and Clang installed, run this from the repository root.
+
+```sh
+python3 reference/generate.py
+```
+
+Open `reference/README.md` locally to see the maps. The generator compares the
+JSON and ZMK exports, expands the layout's macros and draws the SVGs in
+`reference/layers/`. Git ignores both the generated guide and the diagrams.
+This runs independently of firmware builds.
+
+To refresh **MoErgo - Glove80** and its local images in Obsidian at the same time,
+pass the vault root explicitly. On a Mac with the default iCloud vault, run
+
+```sh
+python3 reference/generate.py --vault "$HOME/Library/Mobile Documents/iCloud~md~obsidian/Documents/Obsidian Vault"
+```
+
+Keep personal changes and test results under **Notes** and **Test These** in
+Obsidian. The exporter replaces only the marked keymap section. It stops if
+that section has manual edits or the markers are missing from an existing note.
+
+Edit [the guide template](reference/guide.md.in) to change the reference text.
+Review the access hints in `reference/generate.py` if you change layer keys,
+combos or modes.
 
 #### Editing layer map diagrams
 
